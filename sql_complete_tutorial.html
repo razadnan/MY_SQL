@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete SQL Tutorial — Basic to Advanced</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap');
+  :root{--bg:#0f1117;--surface:#181c27;--card:#1e2336;--border:#2a3050;--accent:#4f8ef7;--accent2:#a78bfa;--green:#34d399;--yellow:#fbbf24;--red:#f87171;--text:#e2e8f0;--muted:#8892a4;--code-bg:#111827;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;}
+  header{background:linear-gradient(135deg,#1a1f35 0%,#0f1117 100%);border-bottom:1px solid var(--border);padding:48px 40px 40px;text-align:center;}
+  header .tag{display:inline-block;background:rgba(79,142,247,0.15);border:1px solid rgba(79,142,247,0.35);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 14px;border-radius:20px;margin-bottom:20px;}
+  header h1{font-size:42px;font-weight:700;letter-spacing:-.02em;background:linear-gradient(90deg,#e2e8f0,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:12px;}
+  header p{color:var(--muted);font-size:16px;max-width:600px;margin:0 auto;}
+  .layout{display:flex;min-height:calc(100vh - 160px);}
+  nav.sidebar{width:270px;min-width:270px;background:var(--surface);border-right:1px solid var(--border);padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;}
+  nav.sidebar h3{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 20px 8px;margin-top:16px;}
+  nav.sidebar h3:first-child{margin-top:0;}
+  nav.sidebar a{display:flex;align-items:center;gap:8px;padding:6px 20px;color:var(--muted);text-decoration:none;font-size:12.5px;transition:all .15s;}
+  nav.sidebar a:hover{color:var(--text);background:rgba(255,255,255,.04);}
+  nav.sidebar a .num{font-size:10px;font-family:'JetBrains Mono',monospace;background:var(--card);color:var(--muted);padding:2px 6px;border-radius:4px;min-width:28px;text-align:center;}
+  main{flex:1;padding:40px 48px;max-width:940px;}
+  section{margin-bottom:60px;}
+  .section-header{display:flex;align-items:center;gap:14px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--border);}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.25);padding:4px 10px;border-radius:6px;white-space:nowrap;}
+  .section-header h2{font-size:22px;font-weight:700;letter-spacing:-.01em;}
+  .topic{background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:20px;overflow:hidden;}
+  .topic-header{padding:14px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+  .topic-header h3{font-size:14px;font-weight:600;}
+  .badge{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-left:auto;}
+  .badge.basic{background:rgba(52,211,153,.15);color:var(--green);border:1px solid rgba(52,211,153,.3);}
+  .badge.intermediate{background:rgba(251,191,36,.15);color:var(--yellow);border:1px solid rgba(251,191,36,.3);}
+  .badge.advanced{background:rgba(248,113,113,.15);color:var(--red);border:1px solid rgba(248,113,113,.3);}
+  .topic-body{padding:18px 20px;}
+  .topic-body p{color:var(--muted);margin-bottom:14px;font-size:14px;}
+  .syntax-box{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;margin-bottom:14px;overflow:hidden;}
+  .syntax-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-bottom:1px solid var(--border);}
+  .syntax-label.syntax{color:var(--accent2);background:rgba(167,139,250,.06);}
+  .syntax-label.example{color:var(--green);background:rgba(52,211,153,.06);}
+  .syntax-label.output{color:var(--yellow);background:rgba(251,191,36,.06);}
+  .syntax-label.note{color:var(--yellow);background:rgba(251,191,36,.06);}
+  pre{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.75;padding:14px 16px;overflow-x:auto;color:var(--text);}
+  .kw{color:#7dd3fc;font-weight:600;} .fn{color:#c084fc;} .str{color:#86efac;} .num{color:#fca5a5;} .cmt{color:#4b5a6e;font-style:italic;} .tbl{color:#fcd34d;}
+  .info-box{border-radius:8px;padding:12px 16px;margin-bottom:14px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;}
+  .info-box.tip{background:rgba(52,211,153,.08);border-left:3px solid var(--green);color:#a7f3d0;}
+  .info-box.warning{background:rgba(251,191,36,.08);border-left:3px solid var(--yellow);color:#fde68a;}
+  .info-box.info{background:rgba(79,142,247,.08);border-left:3px solid var(--accent);color:#bfdbfe;}
+  .result-table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;}
+  .result-table th{background:rgba(79,142,247,.12);color:var(--accent);padding:7px 12px;text-align:left;font-weight:600;border-bottom:1px solid var(--border);}
+  .result-table td{padding:6px 12px;border-bottom:1px solid rgba(42,48,80,.5);color:var(--text);}
+  .result-table tr:last-child td{border-bottom:none;}
+  .checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+  .checklist li{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;}
+  .checklist li::before{content:'✦';color:var(--accent);font-size:10px;}
+  .divider{height:1px;background:var(--border);margin:28px 0;}
+  ::-webkit-scrollbar{width:6px;height:6px;} ::-webkit-scrollbar-track{background:transparent;} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+  @media(max-width:900px){nav.sidebar{display:none;}main{padding:24px 20px;}header h1{font-size:28px;}.checklist{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Complete Reference — All 56 Topics</div>
+  <h1>SQL — Zero to Advanced</h1>
+  <p>Every command, clause, function &amp; concept — step by step with real examples. Build and query the same database throughout.</p>
+</header>
+<div class="layout">
+<nav class="sidebar">
+  <h3>Foundation</h3>
+  <a href="#s1"><span class="num">01</span> What is SQL?</a>
+  <a href="#s2"><span class="num">02</span> Data Types</a>
+  <a href="#s3"><span class="num">03</span> Create DB &amp; Tables</a>
+  <a href="#s4"><span class="num">04</span> ALTER &amp; DROP</a>
+  <a href="#s5"><span class="num">05</span> Temp Tables &amp; CTAS</a>
+  <a href="#s6"><span class="num">06</span> INSERT Data</a>
+  <a href="#s7"><span class="num">07</span> SHOW &amp; DESCRIBE</a>
+  <h3>Core Queries</h3>
+  <a href="#s8"><span class="num">08</span> SELECT &amp; FROM</a>
+  <a href="#s9"><span class="num">09</span> WHERE Clause</a>
+  <a href="#s10"><span class="num">10</span> ORDER BY &amp; LIMIT</a>
+  <a href="#s11"><span class="num">11</span> UPDATE &amp; DELETE</a>
+  <a href="#s12"><span class="num">12</span> Upsert / MERGE</a>
+  <h3>Filtering &amp; Logic</h3>
+  <a href="#s13"><span class="num">13</span> AND, OR, NOT</a>
+  <a href="#s14"><span class="num">14</span> LIKE &amp; REGEXP</a>
+  <a href="#s15"><span class="num">15</span> IN, BETWEEN, NULL</a>
+  <a href="#s16"><span class="num">16</span> DISTINCT &amp; Aliases</a>
+  <a href="#s17"><span class="num">17</span> EXISTS / NOT EXISTS</a>
+  <a href="#s18"><span class="num">18</span> ANY / ALL</a>
+  <a href="#s19"><span class="num">19</span> COALESCE, NULLIF, IFNULL</a>
+  <h3>Aggregation</h3>
+  <a href="#s20"><span class="num">20</span> Aggregate Functions</a>
+  <a href="#s21"><span class="num">21</span> GROUP BY</a>
+  <a href="#s22"><span class="num">22</span> HAVING</a>
+  <a href="#s23"><span class="num">23</span> ROLLUP, CUBE, GROUPING SETS</a>
+  <h3>Joins</h3>
+  <a href="#s24"><span class="num">24</span> INNER JOIN</a>
+  <a href="#s25"><span class="num">25</span> LEFT &amp; RIGHT JOIN</a>
+  <a href="#s26"><span class="num">26</span> FULL OUTER &amp; SELF JOIN</a>
+  <a href="#s27"><span class="num">27</span> CROSS JOIN &amp; UNION</a>
+  <a href="#s28"><span class="num">28</span> Multi-table &amp; USING</a>
+  <a href="#s29"><span class="num">29</span> INTERSECT &amp; EXCEPT</a>
+  <h3>Subqueries &amp; CTEs</h3>
+  <a href="#s30"><span class="num">30</span> Subqueries</a>
+  <a href="#s31"><span class="num">31</span> CTEs &amp; Recursive CTEs</a>
+  <h3>Schema &amp; Integrity</h3>
+  <a href="#s32"><span class="num">32</span> Constraints</a>
+  <a href="#s33"><span class="num">33</span> Indexes</a>
+  <a href="#s34"><span class="num">34</span> Views &amp; Materialized Views</a>
+  <a href="#s35"><span class="num">35</span> Transactions</a>
+  <a href="#s36"><span class="num">36</span> Triggers</a>
+  <a href="#s37"><span class="num">37</span> Stored Procedures</a>
+  <a href="#s38"><span class="num">38</span> User-Defined Functions</a>
+  <a href="#s39"><span class="num">39</span> Cursors</a>
+  <a href="#s40"><span class="num">40</span> Dynamic SQL</a>
+  <h3>Window Functions</h3>
+  <a href="#s41"><span class="num">41</span> ROW_NUMBER, RANK, DENSE_RANK</a>
+  <a href="#s42"><span class="num">42</span> NTILE, PERCENT_RANK, CUME_DIST</a>
+  <a href="#s43"><span class="num">43</span> LAG, LEAD, FIRST/LAST_VALUE</a>
+  <a href="#s44"><span class="num">44</span> Frame Clauses &amp; Named Windows</a>
+  <h3>Built-in Functions</h3>
+  <a href="#s45"><span class="num">45</span> String Functions</a>
+  <a href="#s46"><span class="num">46</span> Date &amp; Time Functions</a>
+  <a href="#s47"><span class="num">47</span> Math Functions</a>
+  <a href="#s48"><span class="num">48</span> CASE Statement</a>
+  <a href="#s49"><span class="num">49</span> JSON Functions</a>
+  <a href="#s50"><span class="num">50</span> Full-Text Search</a>
+  <h3>Performance &amp; Admin</h3>
+  <a href="#s51"><span class="num">51</span> EXPLAIN &amp; Query Plans</a>
+  <a href="#s52"><span class="num">52</span> Partitioning</a>
+  <a href="#s53"><span class="num">53</span> PIVOT &amp; UNPIVOT</a>
+  <a href="#s54"><span class="num">54</span> DCL — GRANT &amp; REVOKE</a>
+  <a href="#s55"><span class="num">55</span> User Management</a>
+  <a href="#s56"><span class="num">56</span> Backup &amp; Restore</a>
+</nav>
+<main>
+
+<!-- 01 -->
+<section id="s1">
+  <div class="section-header"><span class="section-num">01</span><h2>What is SQL?</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Overview</h3><span class="badge basic">Basic</span></div>
+  <div class="topic-body">
+    <p>SQL (Structured Query Language) manages data in relational databases. MySQL, PostgreSQL, SQLite, SQL Server, and Oracle all speak SQL with minor dialect differences.</p>
+    <div class="info-box info">💡 <strong>CRUD</strong> = Create · Read · Update · Delete</div>
+    <ul class="checklist">
+      <li>DDL — CREATE, ALTER, DROP, TRUNCATE, RENAME</li>
+      <li>DML — INSERT, UPDATE, DELETE, REPLACE</li>
+      <li>DQL — SELECT</li>
+      <li>DCL — GRANT, REVOKE</li>
+      <li>TCL — COMMIT, ROLLBACK, SAVEPOINT</li>
+    </ul>
+    <div class="divider"></div>
+    <div class="info-box tip">✅ <strong>Execution Order:</strong> FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</div>
+  </div></div>
+</section>
+<!-- 02 -->
+<section id="s2">
+  <div class="section-header"><span class="section-num">02</span><h2>Data Types</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Common Data Types</h3><span class="badge basic">Basic</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label syntax">NUMERIC</div><pre><span class="kw">TINYINT</span>       <span class="cmt">-- -128 to 127</span>
+<span class="kw">INT</span>           <span class="cmt">-- -2.1B to +2.1B</span>
+<span class="kw">BIGINT</span>        <span class="cmt">-- very large numbers</span>
+<span class="kw">DECIMAL(p,s)</span>  <span class="cmt">-- exact: DECIMAL(10,2) = 99999999.99</span>
+<span class="kw">FLOAT/DOUBLE</span>  <span class="cmt">-- approximate decimal</span>
+<span class="kw">BOOLEAN</span>       <span class="cmt">-- TRUE/FALSE stored as 1/0</span></pre></div>
+    <div class="syntax-box"><div class="syntax-label syntax">TEXT</div><pre><span class="kw">CHAR(n)</span>        <span class="cmt">-- fixed-length, padded</span>
+<span class="kw">VARCHAR(n)</span>     <span class="cmt">-- variable-length up to n</span>
+<span class="kw">TEXT</span>           <span class="cmt">-- unlimited text</span>
+<span class="kw">ENUM('a','b')</span>  <span class="cmt">-- one value from fixed list</span></pre></div>
+    <div class="syntax-box"><div class="syntax-label syntax">DATE &amp; TIME</div><pre><span class="kw">DATE</span>       <span class="cmt">-- YYYY-MM-DD</span>
+<span class="kw">TIME</span>       <span class="cmt">-- HH:MM:SS</span>
+<span class="kw">DATETIME</span>   <span class="cmt">-- YYYY-MM-DD HH:MM:SS</span>
+<span class="kw">TIMESTAMP</span>  <span class="cmt">-- auto-track time (UTC)</span>
+<span class="kw">JSON</span>       <span class="cmt">-- native JSON (MySQL 5.7+, PostgreSQL)</span>
+<span class="kw">BLOB</span>       <span class="cmt">-- binary data (images, files)</span></pre></div>
+  </div></div>
+</section>
+<!-- 03 -->
+<section id="s3">
+  <div class="section-header"><span class="section-num">03</span><h2>Create Database &amp; Tables</h2></div>
+  <div class="topic"><div class="topic-header"><h3>CREATE DATABASE &amp; Tables</h3><span class="badge basic">Basic</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">CREATE DATABASE</div><pre><span class="kw">CREATE DATABASE IF NOT EXISTS</span> <span class="tbl">company_db</span>;
+<span class="kw">USE</span> <span class="tbl">company_db</span>;   <span class="cmt">-- MySQL</span>
+<span class="cmt">-- PostgreSQL: \c company_db</span></pre></div>
+    <div class="syntax-box"><div class="syntax-label example">ALL PRACTICE TABLES</div><pre><span class="kw">CREATE TABLE</span> <span class="tbl">departments</span> (
+  <span class="tbl">dept_id</span>   <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="tbl">dept_name</span> <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+  <span class="tbl">location</span>  <span class="kw">VARCHAR</span>(<span class="num">100</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tbl">employees</span> (
+  <span class="tbl">emp_id</span>     <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="tbl">first_name</span> <span class="kw">VARCHAR</span>(<span class="num">50</span>)  <span class="kw">NOT NULL</span>,
+  <span class="tbl">last_name</span>  <span class="kw">VARCHAR</span>(<span class="num">50</span>)  <span class="kw">NOT NULL</span>,
+  <span class="tbl">email</span>      <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">UNIQUE</span>,
+  <span class="tbl">salary</span>     <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>) <span class="kw">DEFAULT</span> <span class="num">30000.00</span>,
+  <span class="tbl">hire_date</span>  <span class="kw">DATE</span>,
+  <span class="tbl">manager_id</span> <span class="kw">INT</span>,
+  <span class="tbl">dept_id</span>    <span class="kw">INT</span>,
+  <span class="kw">FOREIGN KEY</span> (<span class="tbl">dept_id</span>)    <span class="kw">REFERENCES</span> <span class="tbl">departments</span>(<span class="tbl">dept_id</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="tbl">manager_id</span>) <span class="kw">REFERENCES</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>)
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tbl">products</span> (
+  <span class="tbl">product_id</span>   <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="tbl">product_name</span> <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,
+  <span class="tbl">category</span>     <span class="kw">VARCHAR</span>(<span class="num">50</span>),
+  <span class="tbl">price</span>        <span class="kw">DECIMAL</span>(<span class="num">8</span>,<span class="num">2</span>),
+  <span class="tbl">stock</span>        <span class="kw">INT DEFAULT</span> <span class="num">0</span>
+);
+
+<span class="kw">CREATE TABLE</span> <span class="tbl">orders</span> (
+  <span class="tbl">order_id</span>   <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="tbl">emp_id</span>     <span class="kw">INT</span>,
+  <span class="tbl">product_id</span> <span class="kw">INT</span>,
+  <span class="tbl">quantity</span>   <span class="kw">INT DEFAULT</span> <span class="num">1</span>,
+  <span class="tbl">order_date</span> <span class="kw">DATE</span>,
+  <span class="tbl">amount</span>     <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="tbl">emp_id</span>)     <span class="kw">REFERENCES</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>),
+  <span class="kw">FOREIGN KEY</span> (<span class="tbl">product_id</span>) <span class="kw">REFERENCES</span> <span class="tbl">products</span>(<span class="tbl">product_id</span>)
+);</pre></div>
+    <div class="info-box tip">✅ AUTO_INCREMENT = MySQL. PostgreSQL uses SERIAL or GENERATED ALWAYS AS IDENTITY.</div>
+  </div></div>
+  <div class="topic"><div class="topic-header"><h3>Generated Columns &amp; RENAME TABLE</h3><span class="badge intermediate">Intermediate</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- Generated/computed column</span>
+<span class="kw">CREATE TABLE</span> <span class="tbl">invoice</span> (
+  <span class="tbl">id</span>         <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,
+  <span class="tbl">unit_price</span> <span class="kw">DECIMAL</span>(<span class="num">8</span>,<span class="num">2</span>),
+  <span class="tbl">qty</span>        <span class="kw">INT</span>,
+  <span class="tbl">total</span>      <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>)
+    <span class="kw">GENERATED ALWAYS AS</span> (<span class="tbl">unit_price</span>*<span class="tbl">qty</span>) <span class="kw">STORED</span>
+);
+
+<span class="kw">RENAME TABLE</span> <span class="tbl">old_name</span> <span class="kw">TO</span> <span class="tbl">new_name</span>;
+<span class="cmt">-- PostgreSQL: ALTER TABLE old_name RENAME TO new_name;</span></pre></div>
+  </div></div>
+</section>
+<!-- 04 -->
+<section id="s4">
+  <div class="section-header"><span class="section-num">04</span><h2>ALTER &amp; DROP</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Modify Existing Tables</h3><span class="badge basic">Basic</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">ALTER TABLE</div><pre><span class="kw">ALTER TABLE</span> <span class="tbl">employees</span> <span class="kw">ADD COLUMN</span>    <span class="tbl">phone</span> <span class="kw">VARCHAR</span>(<span class="num">20</span>);
+<span class="kw">ALTER TABLE</span> <span class="tbl">employees</span> <span class="kw">MODIFY COLUMN</span> <span class="tbl">phone</span> <span class="kw">VARCHAR</span>(<span class="num">30</span>);
+<span class="kw">ALTER TABLE</span> <span class="tbl">employees</span> <span class="kw">RENAME COLUMN</span> <span class="tbl">phone</span> <span class="kw">TO</span> <span class="tbl">mobile</span>;
+<span class="kw">ALTER TABLE</span> <span class="tbl">employees</span> <span class="kw">DROP COLUMN</span>   <span class="tbl">mobile</span>;
+<span class="kw">ALTER TABLE</span> <span class="tbl">employees</span> <span class="kw">ADD CONSTRAINT</span>  <span class="tbl">chk_sal</span> <span class="kw">CHECK</span> (<span class="tbl">salary</span>&gt;<span class="num">0</span>);
+<span class="kw">ALTER TABLE</span> <span class="tbl">employees</span> <span class="kw">DROP CONSTRAINT</span> <span class="tbl">chk_sal</span>;
+<span class="kw">DROP TABLE IF EXISTS</span> <span class="tbl">old_table</span>;
+<span class="kw">TRUNCATE TABLE</span> <span class="tbl">employees</span>;  <span class="cmt">-- wipe rows, keep structure</span>
+<span class="kw">DROP DATABASE</span> <span class="tbl">company_db</span>;</pre></div>
+    <div class="info-box warning">⚠️ TRUNCATE cannot be rolled back in most databases.</div>
+  </div></div>
+</section>
+<!-- 05 -->
+<section id="s5">
+  <div class="section-header"><span class="section-num">05</span><h2>Temporary Tables &amp; CTAS</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Temporary Tables</h3><span class="badge intermediate">Intermediate</span></div>
+  <div class="topic-body">
+    <p>Exist only for the current session — auto-dropped when the session ends.</p>
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLE</div><pre><span class="kw">CREATE TEMPORARY TABLE</span> <span class="tbl">tmp_earners</span> (
+  <span class="tbl">emp_id</span>    <span class="kw">INT</span>,
+  <span class="tbl">full_name</span> <span class="kw">VARCHAR</span>(<span class="num">100</span>),
+  <span class="tbl">salary</span>    <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>)
+);
+<span class="kw">INSERT INTO</span> <span class="tbl">tmp_earners</span>
+<span class="kw">SELECT</span> <span class="tbl">emp_id</span>, <span class="fn">CONCAT</span>(<span class="tbl">first_name</span>,<span class="str">' '</span>,<span class="tbl">last_name</span>), <span class="tbl">salary</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">salary</span>&gt;<span class="num">80000</span>;</pre></div>
+  </div></div>
+  <div class="topic"><div class="topic-header"><h3>CTAS — CREATE TABLE AS SELECT</h3><span class="badge intermediate">Intermediate</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLE</div><pre><span class="kw">CREATE TABLE</span> <span class="tbl">eng_team</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">last_name</span>,<span class="tbl">salary</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">1</span>;</pre></div>
+    <div class="info-box info">💡 CTAS copies data but NOT constraints. Add PRIMARY KEY separately if needed.</div>
+  </div></div>
+</section>
+<!-- 06 -->
+<section id="s6">
+  <div class="section-header"><span class="section-num">06</span><h2>INSERT Data</h2></div>
+  <div class="topic"><div class="topic-header"><h3>All INSERT Forms</h3><span class="badge basic">Basic</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- Bulk insert</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">departments</span>(<span class="tbl">dept_name</span>,<span class="tbl">location</span>) <span class="kw">VALUES</span>
+  (<span class="str">'Engineering'</span>,<span class="str">'New York'</span>),(<span class="str">'Marketing'</span>,<span class="str">'Chicago'</span>),
+  (<span class="str">'HR'</span>,<span class="str">'Los Angeles'</span>),(<span class="str">'Finance'</span>,<span class="str">'New York'</span>);
+
+<span class="kw">INSERT INTO</span> <span class="tbl">employees</span>(<span class="tbl">first_name</span>,<span class="tbl">last_name</span>,<span class="tbl">email</span>,<span class="tbl">salary</span>,<span class="tbl">hire_date</span>,<span class="tbl">dept_id</span>) <span class="kw">VALUES</span>
+  (<span class="str">'Alice'</span>,<span class="str">'Smith'</span>,<span class="str">'alice@co.com'</span>,<span class="num">85000</span>,<span class="str">'2020-03-15'</span>,<span class="num">1</span>),
+  (<span class="str">'Bob'</span>,<span class="str">'Jones'</span>,<span class="str">'bob@co.com'</span>,<span class="num">72000</span>,<span class="str">'2019-07-01'</span>,<span class="num">1</span>),
+  (<span class="str">'Carol'</span>,<span class="str">'White'</span>,<span class="str">'carol@co.com'</span>,<span class="num">68000</span>,<span class="str">'2021-01-20'</span>,<span class="num">2</span>),
+  (<span class="str">'David'</span>,<span class="str">'Brown'</span>,<span class="str">'david@co.com'</span>,<span class="num">91000</span>,<span class="str">'2018-11-05'</span>,<span class="num">1</span>),
+  (<span class="str">'Eve'</span>,<span class="str">'Davis'</span>,<span class="str">'eve@co.com'</span>,<span class="num">55000</span>,<span class="str">'2022-06-10'</span>,<span class="num">3</span>),
+  (<span class="str">'Frank'</span>,<span class="str">'Wilson'</span>,<span class="str">'frank@co.com'</span>,<span class="num">79000</span>,<span class="str">'2020-09-22'</span>,<span class="num">4</span>);
+
+<span class="kw">UPDATE</span> <span class="tbl">employees</span> <span class="kw">SET</span> <span class="tbl">manager_id</span>=<span class="num">4</span> <span class="kw">WHERE</span> <span class="tbl">emp_id</span> <span class="kw">IN</span>(<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>);
+
+<span class="cmt">-- INSERT from SELECT</span>
+<span class="kw">INSERT INTO</span> <span class="tbl">archive</span> <span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">hire_date</span>&lt;<span class="str">'2020-01-01'</span>;
+
+<span class="cmt">-- INSERT IGNORE: silently skip duplicate errors</span>
+<span class="kw">INSERT IGNORE INTO</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">last_name</span>)
+<span class="kw">VALUES</span>(<span class="num">1</span>,<span class="str">'Dup'</span>,<span class="str">'Row'</span>);
+
+<span class="cmt">-- REPLACE INTO: delete + re-insert if PK exists</span>
+<span class="kw">REPLACE INTO</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">last_name</span>,<span class="tbl">salary</span>)
+<span class="kw">VALUES</span>(<span class="num">1</span>,<span class="str">'Alice'</span>,<span class="str">'Smith'</span>,<span class="num">92000</span>);</pre></div>
+  </div></div>
+</section>
+<!-- 07 -->
+<section id="s7">
+  <div class="section-header"><span class="section-num">07</span><h2>SHOW &amp; DESCRIBE</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Inspect Your Database</h3><span class="badge basic">Basic</span></div>
+  <div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SHOW DATABASES</span>;
+<span class="kw">SHOW TABLES</span>;
+<span class="kw">DESCRIBE</span> <span class="tbl">employees</span>;  <span class="cmt">-- or DESC employees;</span>
+<span class="kw">SHOW CREATE TABLE</span> <span class="tbl">employees</span>;
+<span class="kw">SHOW INDEXES FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SHOW TRIGGERS</span>;
+<span class="kw">SHOW PROCESSLIST</span>;
+<span class="kw">SHOW VARIABLES LIKE</span> <span class="str">'max_connections'</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label output">DESC employees output</div>
+      <table class="result-table">
+        <tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th></tr>
+        <tr><td>emp_id</td><td>int</td><td>NO</td><td>PRI</td><td>NULL</td></tr>
+        <tr><td>first_name</td><td>varchar(50)</td><td>NO</td><td></td><td>NULL</td></tr>
+        <tr><td>salary</td><td>decimal(10,2)</td><td>YES</td><td></td><td>30000.00</td></tr>
+        <tr><td>email</td><td>varchar(100)</td><td>YES</td><td>UNI</td><td>NULL</td></tr>
+      </table>
+    </div>
+  </div></div>
+</section>
+<!-- 08-16 core queries and filtering -->
+<section id="s8"><div class="section-header"><span class="section-num">08</span><h2>SELECT &amp; FROM</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Reading Data</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>, <span class="tbl">last_name</span>, <span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>, <span class="tbl">salary</span>*<span class="num">1.10</span> <span class="kw">AS</span> <span class="tbl">raise</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>, <span class="str">'Active'</span> <span class="kw">AS</span> <span class="tbl">status</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s9"><div class="section-header"><span class="section-num">09</span><h2>WHERE Clause</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Filter Rows</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">salary</span> &gt; <span class="num">80000</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span> = <span class="num">1</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">salary</span> != <span class="num">55000</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">hire_date</span> &gt;= <span class="str">'2021-01-01'</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s10"><div class="section-header"><span class="section-num">10</span><h2>ORDER BY &amp; LIMIT</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Sort &amp; Paginate</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>;
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC LIMIT</span> <span class="num">3</span>;
+<span class="cmt">-- Page 2: skip 3 rows</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">ORDER BY</span> <span class="tbl">emp_id</span> <span class="kw">LIMIT</span> <span class="num">3</span> <span class="kw">OFFSET</span> <span class="num">3</span>;
+<span class="cmt">-- Multi-column sort</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">ORDER BY</span> <span class="tbl">dept_id</span> <span class="kw">ASC</span>, <span class="tbl">salary</span> <span class="kw">DESC</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s11"><div class="section-header"><span class="section-num">11</span><h2>UPDATE &amp; DELETE</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Modify &amp; Remove Rows</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">UPDATE</div><pre><span class="kw">UPDATE</span> <span class="tbl">employees</span> <span class="kw">SET</span> <span class="tbl">salary</span>=<span class="num">90000</span> <span class="kw">WHERE</span> <span class="tbl">emp_id</span>=<span class="num">1</span>;
+<span class="kw">UPDATE</span> <span class="tbl">employees</span> <span class="kw">SET</span> <span class="tbl">salary</span>=<span class="tbl">salary</span>*<span class="num">1.10</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">1</span>;
+<span class="cmt">-- UPDATE with JOIN (MySQL)</span>
+<span class="kw">UPDATE</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>
+<span class="kw">SET</span> <span class="tbl">e</span>.<span class="tbl">salary</span>=<span class="tbl">e</span>.<span class="tbl">salary</span>*<span class="num">1.05</span> <span class="kw">WHERE</span> <span class="tbl">d</span>.<span class="tbl">location</span>=<span class="str">'New York'</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">DELETE</div><pre><span class="kw">DELETE FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">emp_id</span>=<span class="num">6</span>;
+<span class="cmt">-- DELETE with JOIN (MySQL)</span>
+<span class="kw">DELETE</span> <span class="tbl">e</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>
+<span class="kw">WHERE</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>=<span class="str">'HR'</span>;</pre></div>
+    <div class="info-box warning">⚠️ Always include WHERE — without it every row is affected.</div>
+  </div></div>
+</section>
+<section id="s12"><div class="section-header"><span class="section-num">12</span><h2>Upsert — ON DUPLICATE KEY &amp; MERGE</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Insert or Update in One Step</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">MySQL</div><pre><span class="kw">INSERT INTO</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">salary</span>)
+<span class="kw">VALUES</span>(<span class="num">1</span>,<span class="str">'Alice'</span>,<span class="num">95000</span>)
+<span class="kw">ON DUPLICATE KEY UPDATE</span> <span class="tbl">salary</span>=<span class="kw">VALUES</span>(<span class="tbl">salary</span>);</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">PostgreSQL</div><pre><span class="kw">INSERT INTO</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">salary</span>)
+<span class="kw">VALUES</span>(<span class="num">1</span>,<span class="str">'Alice'</span>,<span class="num">95000</span>)
+<span class="kw">ON CONFLICT</span>(<span class="tbl">emp_id</span>) <span class="kw">DO UPDATE SET</span>
+  <span class="tbl">salary</span>=<span class="kw">EXCLUDED</span>.<span class="tbl">salary</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">SQL Server / Oracle — MERGE</div><pre><span class="kw">MERGE INTO</span> <span class="tbl">employees</span> <span class="kw">AS</span> <span class="tbl">tgt</span>
+<span class="kw">USING</span>(<span class="kw">SELECT</span> <span class="num">1</span> <span class="tbl">emp_id</span>,<span class="str">'Alice'</span> <span class="tbl">first_name</span>,<span class="num">95000</span> <span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">src</span>
+<span class="kw">ON</span> <span class="tbl">tgt</span>.<span class="tbl">emp_id</span>=<span class="tbl">src</span>.<span class="tbl">emp_id</span>
+<span class="kw">WHEN MATCHED THEN UPDATE SET</span> <span class="tbl">tgt</span>.<span class="tbl">salary</span>=<span class="tbl">src</span>.<span class="tbl">salary</span>
+<span class="kw">WHEN NOT MATCHED THEN INSERT</span>(<span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">salary</span>)
+  <span class="kw">VALUES</span>(<span class="tbl">src</span>.<span class="tbl">emp_id</span>,<span class="tbl">src</span>.<span class="tbl">first_name</span>,<span class="tbl">src</span>.<span class="tbl">salary</span>);</pre></div>
+  </div></div>
+</section>
+<section id="s13"><div class="section-header"><span class="section-num">13</span><h2>AND, OR, NOT</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Logical Operators</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">1</span> <span class="kw">AND</span> <span class="tbl">salary</span>&gt;<span class="num">80000</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">1</span> <span class="kw">OR</span>  <span class="tbl">dept_id</span>=<span class="num">2</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="kw">NOT</span> <span class="tbl">dept_id</span>=<span class="num">3</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> (<span class="tbl">dept_id</span>=<span class="num">1</span> <span class="kw">OR</span> <span class="tbl">dept_id</span>=<span class="num">4</span>) <span class="kw">AND</span> <span class="tbl">salary</span>&gt;<span class="num">70000</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s14"><div class="section-header"><span class="section-num">14</span><h2>LIKE &amp; REGEXP</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Pattern Matching</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label note">% = any chars &nbsp;|&nbsp; _ = exactly one char</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">first_name</span> <span class="kw">LIKE</span> <span class="str">'A%'</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">last_name</span>  <span class="kw">LIKE</span> <span class="str">'%on'</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">first_name</span> <span class="kw">LIKE</span> <span class="str">'___'</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">email</span>      <span class="kw">NOT LIKE</span> <span class="str">'%gmail%'</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">REGEXP (MySQL)</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">first_name</span> <span class="kw">REGEXP</span> <span class="str">'^[AB]'</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">first_name</span> <span class="kw">REGEXP</span> <span class="str">'[ea]$'</span>;
+<span class="cmt">-- PostgreSQL: WHERE first_name ~ '^[AB]'</span></pre></div>
+  </div></div>
+</section>
+<section id="s15"><div class="section-header"><span class="section-num">15</span><h2>IN, BETWEEN, NULL</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Range &amp; List Filters</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>  <span class="kw">WHERE</span> <span class="tbl">dept_id</span>  <span class="kw">IN</span>(<span class="num">1</span>,<span class="num">2</span>,<span class="num">4</span>);
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">departments</span> <span class="kw">WHERE</span> <span class="tbl">dept_name</span> <span class="kw">NOT IN</span>(<span class="str">'HR'</span>,<span class="str">'Finance'</span>);
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>  <span class="kw">WHERE</span> <span class="tbl">salary</span>    <span class="kw">BETWEEN</span> <span class="num">60000</span> <span class="kw">AND</span> <span class="num">90000</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>  <span class="kw">WHERE</span> <span class="tbl">hire_date</span> <span class="kw">BETWEEN</span> <span class="str">'2020-01-01'</span> <span class="kw">AND</span> <span class="str">'2021-12-31'</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>  <span class="kw">WHERE</span> <span class="tbl">manager_id</span> <span class="kw">IS NULL</span>;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>  <span class="kw">WHERE</span> <span class="tbl">email</span>      <span class="kw">IS NOT NULL</span>;
+<span class="cmt">-- MySQL null-safe equality</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>  <span class="kw">WHERE</span> <span class="tbl">manager_id</span> &lt;=&gt; <span class="kw">NULL</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s16"><div class="section-header"><span class="section-num">16</span><h2>DISTINCT &amp; Aliases</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Remove Duplicates &amp; Rename Output</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT DISTINCT</span> <span class="tbl">dept_id</span>  <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT DISTINCT</span> <span class="tbl">location</span> <span class="kw">FROM</span> <span class="tbl">departments</span>;
+<span class="kw">SELECT</span> <span class="tbl">first_name</span> <span class="kw">AS</span> <span class="str">'First Name'</span>, <span class="tbl">salary</span> <span class="kw">AS</span> <span class="str">'Annual Salary'</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>, <span class="tbl">e</span>.<span class="tbl">salary</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">AS</span> <span class="tbl">e</span> <span class="kw">WHERE</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="num">1</span>;</pre></div>
+  </div></div>
+</section>
+
+<section id="s17"><div class="section-header"><span class="section-num">17</span><h2>EXISTS / NOT EXISTS</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Check for Row Existence</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <p>Returns TRUE if the subquery finds at least one row. Often faster than IN on large tables.</p>
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- Depts that HAVE employees</span>
+<span class="kw">SELECT</span> <span class="tbl">dept_name</span> <span class="kw">FROM</span> <span class="tbl">departments</span> <span class="tbl">d</span>
+<span class="kw">WHERE EXISTS</span>(<span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+             <span class="kw">WHERE</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>);
+<span class="cmt">-- Depts with NO employees</span>
+<span class="kw">SELECT</span> <span class="tbl">dept_name</span> <span class="kw">FROM</span> <span class="tbl">departments</span> <span class="tbl">d</span>
+<span class="kw">WHERE NOT EXISTS</span>(<span class="kw">SELECT</span> <span class="num">1</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+                 <span class="kw">WHERE</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>);</pre></div>
+  </div></div>
+</section>
+<section id="s18"><div class="section-header"><span class="section-num">18</span><h2>ANY / ALL</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Compare Against a Set</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- ANY: earn more than ANYONE in HR</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">salary</span> &gt; <span class="kw">ANY</span>(<span class="kw">SELECT</span> <span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">3</span>);
+<span class="cmt">-- ALL: earn more than EVERYONE in HR</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">salary</span> &gt; <span class="kw">ALL</span>(<span class="kw">SELECT</span> <span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">3</span>);</pre></div>
+  </div></div>
+</section>
+<section id="s19"><div class="section-header"><span class="section-num">19</span><h2>COALESCE, NULLIF, IFNULL</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Handle NULL Gracefully</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- COALESCE: first non-NULL value</span>
+<span class="kw">SELECT</span> <span class="fn">COALESCE</span>(<span class="tbl">manager_id</span>,<span class="num">0</span>) <span class="kw">AS</span> <span class="tbl">mgr</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">COALESCE</span>(<span class="tbl">phone</span>,<span class="tbl">email</span>,<span class="str">'No contact'</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="cmt">-- IFNULL (MySQL)</span>
+<span class="kw">SELECT</span> <span class="fn">IFNULL</span>(<span class="tbl">manager_id</span>,<span class="str">'No Manager'</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="cmt">-- NULLIF: return NULL if both equal</span>
+<span class="kw">SELECT</span> <span class="fn">NULLIF</span>(<span class="tbl">salary</span>,<span class="num">0</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="cmt">-- Avoid division by zero</span>
+<span class="kw">SELECT</span> <span class="num">100</span> / <span class="fn">NULLIF</span>(<span class="tbl">qty</span>,<span class="num">0</span>) <span class="kw">FROM</span> <span class="tbl">orders</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s20"><div class="section-header"><span class="section-num">20</span><h2>Aggregate Functions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>COUNT, SUM, AVG, MIN, MAX</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> <span class="fn">COUNT</span>(*)                <span class="kw">AS</span> <span class="tbl">total</span>      <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(<span class="tbl">email</span>)             <span class="kw">AS</span> <span class="tbl">has_email</span>  <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">COUNT</span>(<span class="kw">DISTINCT</span> <span class="tbl">dept_id</span>) <span class="kw">AS</span> <span class="tbl">uniq_depts</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">SUM</span>(<span class="tbl">salary</span>)             <span class="kw">AS</span> <span class="tbl">payroll</span>    <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">ROUND</span>(<span class="fn">AVG</span>(<span class="tbl">salary</span>),<span class="num">2</span>)   <span class="kw">AS</span> <span class="tbl">avg_sal</span>    <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">MIN</span>(<span class="tbl">salary</span>)             <span class="kw">AS</span> <span class="tbl">min_sal</span>    <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">SELECT</span> <span class="fn">MAX</span>(<span class="tbl">salary</span>)             <span class="kw">AS</span> <span class="tbl">max_sal</span>    <span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s21"><div class="section-header"><span class="section-num">21</span><h2>GROUP BY</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Aggregate Per Group</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> <span class="tbl">cnt</span>,
+  <span class="fn">SUM</span>(<span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">total</span>, <span class="fn">ROUND</span>(<span class="fn">AVG</span>(<span class="tbl">salary</span>),<span class="num">2</span>) <span class="kw">AS</span> <span class="tbl">avg</span>,
+  <span class="fn">MAX</span>(<span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">top_earner</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>
+<span class="kw">ORDER BY</span> <span class="tbl">avg</span> <span class="kw">DESC</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s22"><div class="section-header"><span class="section-num">22</span><h2>HAVING</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Filter After Grouping</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="info-box info">💡 WHERE filters rows before GROUP BY. HAVING filters groups after aggregation.</div>
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="fn">AVG</span>(<span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">avg_sal</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>
+<span class="kw">HAVING</span> <span class="fn">AVG</span>(<span class="tbl">salary</span>)&gt;<span class="num">75000</span>;
+
+<span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="fn">COUNT</span>(*) <span class="kw">AS</span> <span class="tbl">cnt</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">hire_date</span>&gt;<span class="str">'2019-01-01'</span>
+<span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>
+<span class="kw">HAVING</span> <span class="fn">COUNT</span>(*)&gt;<span class="num">1</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s23"><div class="section-header"><span class="section-num">23</span><h2>ROLLUP, CUBE, GROUPING SETS</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Multi-Level Grouping</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">WITH ROLLUP (MySQL)</div><pre><span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="tbl">hire_date</span>, <span class="fn">SUM</span>(<span class="tbl">salary</span>)
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>, <span class="tbl">hire_date</span> <span class="kw">WITH ROLLUP</span>;
+<span class="cmt">-- NULL rows = subtotals and grand total</span></pre></div>
+    <div class="syntax-box"><div class="syntax-label example">GROUPING SETS (PostgreSQL)</div><pre><span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="tbl">hire_date</span>, <span class="fn">SUM</span>(<span class="tbl">salary</span>)
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">GROUP BY GROUPING SETS</span>((<span class="tbl">dept_id</span>,<span class="tbl">hire_date</span>),(<span class="tbl">dept_id</span>),());</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">CUBE (PostgreSQL / SQL Server)</div><pre><span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="tbl">hire_date</span>, <span class="fn">SUM</span>(<span class="tbl">salary</span>)
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">GROUP BY CUBE</span>(<span class="tbl">dept_id</span>,<span class="tbl">hire_date</span>);
+<span class="cmt">-- All 4 combos: (dept,hire),(dept),(hire),()</span></pre></div>
+  </div></div>
+</section>
+<section id="s24"><div class="section-header"><span class="section-num">24</span><h2>INNER JOIN</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Matching Rows Only</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">e</span>.<span class="tbl">salary</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">INNER JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;
+
+<span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>,<span class="tbl">d</span>.<span class="tbl">location</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>
+<span class="kw">WHERE</span> <span class="tbl">d</span>.<span class="tbl">location</span>=<span class="str">'New York'</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s25"><div class="section-header"><span class="section-num">25</span><h2>LEFT &amp; RIGHT JOIN</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Include Unmatched Rows</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">LEFT JOIN</div><pre><span class="cmt">-- All depts including those with no employees</span>
+<span class="kw">SELECT</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>, <span class="fn">COUNT</span>(<span class="tbl">e</span>.<span class="tbl">emp_id</span>) <span class="kw">AS</span> <span class="tbl">headcount</span>
+<span class="kw">FROM</span> <span class="tbl">departments</span> <span class="tbl">d</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">ON</span> <span class="tbl">d</span>.<span class="tbl">dept_id</span>=<span class="tbl">e</span>.<span class="tbl">dept_id</span>
+<span class="kw">GROUP BY</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>;
+<span class="cmt">-- Depts with NO employees</span>
+<span class="kw">SELECT</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">departments</span> <span class="tbl">d</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">ON</span> <span class="tbl">d</span>.<span class="tbl">dept_id</span>=<span class="tbl">e</span>.<span class="tbl">dept_id</span>
+<span class="kw">WHERE</span> <span class="tbl">e</span>.<span class="tbl">emp_id</span> <span class="kw">IS NULL</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">RIGHT JOIN</div><pre><span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>, <span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">departments</span> <span class="tbl">d</span>
+<span class="kw">RIGHT JOIN</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">ON</span> <span class="tbl">d</span>.<span class="tbl">dept_id</span>=<span class="tbl">e</span>.<span class="tbl">dept_id</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s26"><div class="section-header"><span class="section-num">26</span><h2>FULL OUTER &amp; SELF JOIN</h2></div>
+  <div class="topic"><div class="topic-header"><h3>All Rows &amp; Same-Table Joins</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">FULL OUTER JOIN</div><pre><span class="cmt">-- PostgreSQL native</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">FULL OUTER JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;
+<span class="cmt">-- MySQL emulation via UNION</span>
+<span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">LEFT JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>
+<span class="kw">UNION</span>
+<span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">RIGHT JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">SELF JOIN — employee + manager</div><pre><span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span> <span class="kw">AS</span> <span class="tbl">employee</span>, <span class="tbl">m</span>.<span class="tbl">first_name</span> <span class="kw">AS</span> <span class="tbl">manager</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">employees</span> <span class="tbl">m</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">manager_id</span>=<span class="tbl">m</span>.<span class="tbl">emp_id</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s27"><div class="section-header"><span class="section-num">27</span><h2>CROSS JOIN &amp; UNION</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Combine Result Sets</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">CROSS JOIN</div><pre><span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>, <span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">CROSS JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span>;
+<span class="cmt">-- 6 employees x 4 depts = 24 rows</span></pre></div>
+    <div class="syntax-box"><div class="syntax-label example">UNION / UNION ALL</div><pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="str">'Employee'</span> <span class="kw">AS</span> <span class="tbl">type</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">UNION ALL</span>
+<span class="kw">SELECT</span> <span class="tbl">dept_name</span>,<span class="str">'Dept'</span> <span class="kw">AS</span> <span class="tbl">type</span> <span class="kw">FROM</span> <span class="tbl">departments</span>;
+<span class="cmt">-- UNION removes duplicates; UNION ALL keeps all</span></pre></div>
+  </div></div>
+</section>
+<section id="s28"><div class="section-header"><span class="section-num">28</span><h2>Multi-Table Joins &amp; USING</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Join 3+ Tables &amp; USING Shorthand</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">3-TABLE JOIN</div><pre><span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">p</span>.<span class="tbl">product_name</span>,<span class="tbl">o</span>.<span class="tbl">amount</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">orders</span> <span class="tbl">o</span>
+<span class="kw">JOIN</span> <span class="tbl">employees</span>   <span class="tbl">e</span> <span class="kw">ON</span> <span class="tbl">o</span>.<span class="tbl">emp_id</span>    =<span class="tbl">e</span>.<span class="tbl">emp_id</span>
+<span class="kw">JOIN</span> <span class="tbl">products</span>    <span class="tbl">p</span> <span class="kw">ON</span> <span class="tbl">o</span>.<span class="tbl">product_id</span>=<span class="tbl">p</span>.<span class="tbl">product_id</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>   =<span class="tbl">d</span>.<span class="tbl">dept_id</span>
+<span class="kw">WHERE</span> <span class="tbl">o</span>.<span class="tbl">order_date</span>&gt;=<span class="str">'2024-01-01'</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">USING shorthand</div><pre><span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>, <span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">USING</span>(<span class="tbl">dept_id</span>);
+<span class="cmt">-- Same as ON e.dept_id = d.dept_id</span></pre></div>
+  </div></div>
+</section>
+<section id="s29"><div class="section-header"><span class="section-num">29</span><h2>INTERSECT &amp; EXCEPT</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Set Operations</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="info-box info">💡 PostgreSQL &amp; SQL Server support these natively. MySQL 8.0+ added them.</div>
+    <div class="syntax-box"><div class="syntax-label example">INTERSECT &amp; EXCEPT</div><pre><span class="cmt">-- INTERSECT: rows in BOTH queries</span>
+<span class="kw">SELECT</span> <span class="tbl">emp_id</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">INTERSECT</span>
+<span class="kw">SELECT</span> <span class="tbl">emp_id</span> <span class="kw">FROM</span> <span class="tbl">orders</span>;
+
+<span class="cmt">-- EXCEPT: employees who NEVER placed an order</span>
+<span class="kw">SELECT</span> <span class="tbl">emp_id</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">EXCEPT</span>
+<span class="kw">SELECT</span> <span class="tbl">emp_id</span> <span class="kw">FROM</span> <span class="tbl">orders</span>;
+<span class="cmt">-- Oracle uses MINUS instead of EXCEPT</span></pre></div>
+  </div></div>
+</section>
+<section id="s30"><div class="section-header"><span class="section-num">30</span><h2>Subqueries</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Queries Inside Queries</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">IN WHERE clause</div><pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">salary</span>&gt;(<span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="tbl">salary</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>);
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WHERE</span> <span class="tbl">dept_id</span> <span class="kw">IN</span>(
+  <span class="kw">SELECT</span> <span class="tbl">dept_id</span> <span class="kw">FROM</span> <span class="tbl">departments</span>
+  <span class="kw">WHERE</span> <span class="tbl">location</span>=<span class="str">'New York'</span>);</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">Scalar subquery in SELECT</div><pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  (<span class="kw">SELECT</span> <span class="fn">ROUND</span>(<span class="fn">AVG</span>(<span class="tbl">salary</span>),<span class="num">2</span>) <span class="kw">FROM</span> <span class="tbl">employees</span>) <span class="kw">AS</span> <span class="tbl">company_avg</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">Derived table in FROM</div><pre><span class="kw">SELECT</span> <span class="fn">AVG</span>(<span class="tbl">dept_avg</span>) <span class="kw">AS</span> <span class="tbl">overall</span>
+<span class="kw">FROM</span>(<span class="kw">SELECT</span> <span class="tbl">dept_id</span>,<span class="fn">AVG</span>(<span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">dept_avg</span>
+     <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>) <span class="tbl">sub</span>;</pre></div>
+  </div></div>
+</section>
+
+<section id="s31"><div class="section-header"><span class="section-num">31</span><h2>CTEs &amp; Recursive CTEs</h2></div>
+  <div class="topic"><div class="topic-header"><h3>WITH Clause</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">BASIC &amp; MULTIPLE CTEs</div><pre><span class="kw">WITH</span> <span class="tbl">high_earners</span> <span class="kw">AS</span>(
+  <span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">salary</span>&gt;<span class="num">80000</span>
+)
+<span class="kw">SELECT</span> <span class="tbl">h</span>.<span class="tbl">first_name</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">high_earners</span> <span class="tbl">h</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">h</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;
+
+<span class="cmt">-- Multiple CTEs</span>
+<span class="kw">WITH</span>
+  <span class="tbl">dept_avg</span> <span class="kw">AS</span>(<span class="kw">SELECT</span> <span class="tbl">dept_id</span>,<span class="fn">AVG</span>(<span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">avg_sal</span>
+              <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>),
+  <span class="tbl">top_depts</span> <span class="kw">AS</span>(<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">dept_avg</span> <span class="kw">WHERE</span> <span class="tbl">avg_sal</span>&gt;<span class="num">75000</span>)
+<span class="kw">SELECT</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>,<span class="tbl">t</span>.<span class="tbl">avg_sal</span>
+<span class="kw">FROM</span> <span class="tbl">top_depts</span> <span class="tbl">t</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">t</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">RECURSIVE CTE — org chart</div><pre><span class="kw">WITH RECURSIVE</span> <span class="tbl">org</span> <span class="kw">AS</span>(
+  <span class="kw">SELECT</span> <span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">manager_id</span>,<span class="num">0</span> <span class="kw">AS</span> <span class="tbl">level</span>
+  <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">manager_id</span> <span class="kw">IS NULL</span>
+  <span class="kw">UNION ALL</span>
+  <span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">emp_id</span>,<span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">e</span>.<span class="tbl">manager_id</span>,<span class="tbl">o</span>.<span class="tbl">level</span>+<span class="num">1</span>
+  <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+  <span class="kw">JOIN</span> <span class="tbl">org</span> <span class="tbl">o</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">manager_id</span>=<span class="tbl">o</span>.<span class="tbl">emp_id</span>
+)
+<span class="kw">SELECT</span> <span class="fn">REPEAT</span>(<span class="str">'  '</span>,<span class="tbl">level</span>),<span class="tbl">first_name</span>,<span class="tbl">level</span>
+<span class="kw">FROM</span> <span class="tbl">org</span> <span class="kw">ORDER BY</span> <span class="tbl">level</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s32"><div class="section-header"><span class="section-num">32</span><h2>Constraints</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Data Integrity Rules</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">ALL CONSTRAINT TYPES</div><pre><span class="kw">CREATE TABLE</span> <span class="tbl">contracts</span>(
+  <span class="tbl">id</span>         <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>,  <span class="cmt">-- unique + not null</span>
+  <span class="tbl">employee</span>   <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT NULL</span>,          <span class="cmt">-- cannot be empty</span>
+  <span class="tbl">start_date</span> <span class="kw">DATE NOT NULL</span>,
+  <span class="tbl">salary</span>     <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>) <span class="kw">DEFAULT</span> <span class="num">50000</span>,    <span class="cmt">-- default value</span>
+  <span class="tbl">status</span>     <span class="kw">VARCHAR</span>(<span class="num">20</span>)
+    <span class="kw">CHECK</span>(<span class="tbl">status</span> <span class="kw">IN</span>(<span class="str">'active'</span>,<span class="str">'expired'</span>,<span class="str">'pending'</span>)),
+  <span class="tbl">email</span>      <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">UNIQUE</span>,            <span class="cmt">-- no duplicates</span>
+  <span class="tbl">end_date</span>   <span class="kw">DATE</span>,
+  <span class="tbl">emp_id</span>     <span class="kw">INT</span>,
+  <span class="kw">FOREIGN KEY</span>(<span class="tbl">emp_id</span>) <span class="kw">REFERENCES</span> <span class="tbl">employees</span>(<span class="tbl">emp_id</span>)
+    <span class="kw">ON DELETE CASCADE ON UPDATE CASCADE</span>,
+  <span class="kw">CHECK</span>(<span class="tbl">end_date</span>&gt;<span class="tbl">start_date</span>)               <span class="cmt">-- multi-column check</span>
+);</pre></div>
+    <div class="info-box tip">✅ ON DELETE SET NULL keeps child rows with NULL instead of deleting them.</div>
+  </div></div>
+</section>
+<section id="s33"><div class="section-header"><span class="section-num">33</span><h2>Indexes</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Speed Up Queries</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">CREATE &amp; DROP</div><pre><span class="kw">CREATE INDEX</span>        <span class="tbl">idx_email</span>       <span class="kw">ON</span> <span class="tbl">employees</span>(<span class="tbl">email</span>);
+<span class="kw">CREATE UNIQUE INDEX</span> <span class="tbl">idx_uniq_email</span>  <span class="kw">ON</span> <span class="tbl">employees</span>(<span class="tbl">email</span>);
+<span class="kw">CREATE INDEX</span>        <span class="tbl">idx_dept_sal</span>    <span class="kw">ON</span> <span class="tbl">employees</span>(<span class="tbl">dept_id</span>,<span class="tbl">salary</span>);
+<span class="kw">DROP INDEX</span> <span class="tbl">idx_email</span> <span class="kw">ON</span> <span class="tbl">employees</span>;
+<span class="kw">SHOW INDEXES FROM</span> <span class="tbl">employees</span>;</pre></div>
+    <div class="info-box warning">⚠️ Index columns you filter/join on. Too many indexes slow INSERT/UPDATE.</div>
+  </div></div>
+</section>
+<section id="s34"><div class="section-header"><span class="section-num">34</span><h2>Views &amp; Materialized Views</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Views — Virtual Tables</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">CREATE, USE, DROP</div><pre><span class="kw">CREATE VIEW</span> <span class="tbl">v_emp_details</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">emp_id</span>,<span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">e</span>.<span class="tbl">salary</span>,
+       <span class="tbl">d</span>.<span class="tbl">dept_name</span>,<span class="tbl">d</span>.<span class="tbl">location</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">v_emp_details</span> <span class="kw">WHERE</span> <span class="tbl">location</span>=<span class="str">'New York'</span>;
+<span class="kw">CREATE OR REPLACE VIEW</span> <span class="tbl">v_emp_details</span> <span class="kw">AS</span> ...;
+<span class="kw">DROP VIEW</span> <span class="tbl">v_emp_details</span>;</pre></div>
+  </div></div>
+  <div class="topic"><div class="topic-header"><h3>Materialized Views (PostgreSQL)</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <p>Stores query result physically — fast to read, must be refreshed when data changes.</p>
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLE</div><pre><span class="kw">CREATE MATERIALIZED VIEW</span> <span class="tbl">mv_dept_stats</span> <span class="kw">AS</span>
+<span class="kw">SELECT</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>,
+  <span class="fn">COUNT</span>(<span class="tbl">e</span>.<span class="tbl">emp_id</span>) <span class="kw">AS</span> <span class="tbl">headcount</span>,
+  <span class="fn">AVG</span>(<span class="tbl">e</span>.<span class="tbl">salary</span>)   <span class="kw">AS</span> <span class="tbl">avg_salary</span>
+<span class="kw">FROM</span> <span class="tbl">departments</span> <span class="tbl">d</span>
+<span class="kw">LEFT JOIN</span> <span class="tbl">employees</span> <span class="tbl">e</span> <span class="kw">ON</span> <span class="tbl">d</span>.<span class="tbl">dept_id</span>=<span class="tbl">e</span>.<span class="tbl">dept_id</span>
+<span class="kw">GROUP BY</span> <span class="tbl">d</span>.<span class="tbl">dept_name</span>;
+
+<span class="kw">REFRESH MATERIALIZED VIEW</span> <span class="tbl">mv_dept_stats</span>;
+<span class="kw">REFRESH MATERIALIZED VIEW CONCURRENTLY</span> <span class="tbl">mv_dept_stats</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s35"><div class="section-header"><span class="section-num">35</span><h2>Transactions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>All-or-Nothing Operations (ACID)</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">COMMIT, ROLLBACK, SAVEPOINT</div><pre><span class="kw">START TRANSACTION</span>;
+<span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> <span class="tbl">balance</span>=<span class="tbl">balance</span>-<span class="num">1000</span> <span class="kw">WHERE</span> <span class="tbl">id</span>=<span class="num">1</span>;
+<span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> <span class="tbl">balance</span>=<span class="tbl">balance</span>+<span class="num">1000</span> <span class="kw">WHERE</span> <span class="tbl">id</span>=<span class="num">2</span>;
+<span class="kw">SAVEPOINT</span> sp1;
+<span class="kw">UPDATE</span> <span class="tbl">accounts</span> <span class="kw">SET</span> <span class="tbl">balance</span>=<span class="tbl">balance</span>-<span class="num">500</span>  <span class="kw">WHERE</span> <span class="tbl">id</span>=<span class="num">3</span>;
+<span class="kw">ROLLBACK TO</span> sp1;  <span class="cmt">-- undo only to sp1</span>
+<span class="kw">COMMIT</span>;            <span class="cmt">-- or ROLLBACK; to undo all</span></pre></div>
+    <div class="info-box info">💡 ACID = Atomicity · Consistency · Isolation · Durability</div>
+  </div></div>
+</section>
+<section id="s36"><div class="section-header"><span class="section-num">36</span><h2>Triggers</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Auto-Execute on Events</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">BEFORE INSERT &amp; AFTER DELETE</div><pre><span class="kw">DELIMITER</span> //
+<span class="kw">CREATE TRIGGER</span> <span class="tbl">trg_capitalize</span>
+<span class="kw">BEFORE INSERT ON</span> <span class="tbl">employees</span>
+<span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">SET NEW</span>.<span class="tbl">first_name</span>=<span class="fn">UPPER</span>(<span class="kw">NEW</span>.<span class="tbl">first_name</span>);
+  <span class="kw">SET NEW</span>.<span class="tbl">last_name</span> =<span class="fn">UPPER</span>(<span class="kw">NEW</span>.<span class="tbl">last_name</span>);
+<span class="kw">END</span>//
+<span class="kw">DELIMITER</span> ;
+
+<span class="kw">DELIMITER</span> //
+<span class="kw">CREATE TRIGGER</span> <span class="tbl">trg_audit_delete</span>
+<span class="kw">AFTER DELETE ON</span> <span class="tbl">employees</span>
+<span class="kw">FOR EACH ROW</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">INSERT INTO</span> <span class="tbl">employee_audit</span>(<span class="tbl">emp_id</span>,<span class="tbl">first_name</span>,<span class="tbl">deleted_at</span>)
+  <span class="kw">VALUES</span>(<span class="kw">OLD</span>.<span class="tbl">emp_id</span>,<span class="kw">OLD</span>.<span class="tbl">first_name</span>,<span class="fn">NOW</span>());
+<span class="kw">END</span>//
+<span class="kw">DELIMITER</span> ;
+
+<span class="kw">SHOW TRIGGERS</span>;
+<span class="kw">DROP TRIGGER</span> <span class="tbl">trg_capitalize</span>;</pre></div>
+    <div class="info-box info">💡 NEW = incoming row. OLD = row being updated/deleted.</div>
+  </div></div>
+</section>
+<section id="s37"><div class="section-header"><span class="section-num">37</span><h2>Stored Procedures</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Reusable SQL Programs</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">IN + OUT + IF logic</div><pre><span class="kw">DELIMITER</span> //
+<span class="kw">CREATE PROCEDURE</span> <span class="fn">give_raise</span>(
+  <span class="kw">IN</span>  p_emp_id  <span class="kw">INT</span>,
+  <span class="kw">IN</span>  p_pct     <span class="kw">DECIMAL</span>(<span class="num">5</span>,<span class="num">2</span>),
+  <span class="kw">OUT</span> p_new_sal <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>)
+)
+<span class="kw">BEGIN</span>
+  <span class="kw">IF</span> p_pct&lt;=<span class="num">0</span> <span class="kw">THEN</span>
+    <span class="kw">SIGNAL SQLSTATE</span> <span class="str">'45000'</span>
+      <span class="kw">SET MESSAGE_TEXT</span>=<span class="str">'Raise % must be positive'</span>;
+  <span class="kw">END IF</span>;
+  <span class="kw">UPDATE</span> <span class="tbl">employees</span>
+  <span class="kw">SET</span> <span class="tbl">salary</span>=<span class="tbl">salary</span>*(<span class="num">1</span>+p_pct/<span class="num">100</span>)
+  <span class="kw">WHERE</span> <span class="tbl">emp_id</span>=p_emp_id;
+  <span class="kw">SELECT</span> <span class="tbl">salary</span> <span class="kw">INTO</span> p_new_sal
+  <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">emp_id</span>=p_emp_id;
+<span class="kw">END</span>//
+<span class="kw">DELIMITER</span> ;
+<span class="kw">CALL</span> <span class="fn">give_raise</span>(<span class="num">1</span>,<span class="num">10</span>,@new_sal);
+<span class="kw">SELECT</span> @new_sal;
+<span class="kw">DROP PROCEDURE</span> <span class="fn">give_raise</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s38"><div class="section-header"><span class="section-num">38</span><h2>User-Defined Functions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Scalar &amp; Table-Valued Functions</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">MySQL — Scalar Function</div><pre><span class="kw">DELIMITER</span> //
+<span class="kw">CREATE FUNCTION</span> <span class="fn">full_name</span>(p_first <span class="kw">VARCHAR</span>(<span class="num">50</span>),p_last <span class="kw">VARCHAR</span>(<span class="num">50</span>))
+<span class="kw">RETURNS VARCHAR</span>(<span class="num">101</span>) <span class="kw">DETERMINISTIC</span>
+<span class="kw">BEGIN</span>
+  <span class="kw">RETURN</span> <span class="fn">CONCAT</span>(p_first,<span class="str">' '</span>,p_last);
+<span class="kw">END</span>//
+<span class="kw">DELIMITER</span> ;
+<span class="kw">SELECT</span> <span class="fn">full_name</span>(<span class="tbl">first_name</span>,<span class="tbl">last_name</span>) <span class="kw">AS</span> <span class="tbl">name</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+<span class="kw">DROP FUNCTION</span> <span class="fn">full_name</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">PostgreSQL — Table-Valued Function</div><pre><span class="kw">CREATE OR REPLACE FUNCTION</span> <span class="fn">get_high_earners</span>(min_sal <span class="kw">NUMERIC</span>)
+<span class="kw">RETURNS TABLE</span>(<span class="tbl">name</span> <span class="kw">TEXT</span>,<span class="tbl">salary</span> <span class="kw">NUMERIC</span>) <span class="kw">AS</span> $$
+<span class="kw">BEGIN</span>
+  <span class="kw">RETURN QUERY</span>
+    <span class="kw">SELECT</span> <span class="fn">CONCAT</span>(<span class="tbl">first_name</span>,<span class="str">' '</span>,<span class="tbl">last_name</span>),<span class="tbl">salary</span>
+    <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">salary</span>&gt;=min_sal;
+<span class="kw">END</span>; $$ <span class="kw">LANGUAGE</span> plpgsql;
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="fn">get_high_earners</span>(<span class="num">80000</span>);</pre></div>
+  </div></div>
+</section>
+<section id="s39"><div class="section-header"><span class="section-num">39</span><h2>Cursors</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Process Rows One at a Time</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <p>Loop through result rows inside a stored procedure. Use sparingly — set-based SQL is faster.</p>
+    <div class="syntax-box"><div class="syntax-label example">MySQL CURSOR</div><pre><span class="kw">DELIMITER</span> //
+<span class="kw">CREATE PROCEDURE</span> <span class="fn">enforce_min_salary</span>()
+<span class="kw">BEGIN</span>
+  <span class="kw">DECLARE</span> done     <span class="kw">INT DEFAULT</span> <span class="num">0</span>;
+  <span class="kw">DECLARE</span> v_id     <span class="kw">INT</span>;
+  <span class="kw">DECLARE</span> v_salary <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>);
+  <span class="kw">DECLARE</span> cur <span class="kw">CURSOR FOR</span>
+    <span class="kw">SELECT</span> <span class="tbl">emp_id</span>,<span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>;
+  <span class="kw">DECLARE CONTINUE HANDLER FOR NOT FOUND SET</span> done=<span class="num">1</span>;
+  <span class="kw">OPEN</span> cur;
+  loop1: <span class="kw">LOOP</span>
+    <span class="kw">FETCH</span> cur <span class="kw">INTO</span> v_id,v_salary;
+    <span class="kw">IF</span> done <span class="kw">THEN LEAVE</span> loop1; <span class="kw">END IF</span>;
+    <span class="kw">IF</span> v_salary&lt;<span class="num">50000</span> <span class="kw">THEN</span>
+      <span class="kw">UPDATE</span> <span class="tbl">employees</span> <span class="kw">SET</span> <span class="tbl">salary</span>=<span class="num">50000</span>
+      <span class="kw">WHERE</span> <span class="tbl">emp_id</span>=v_id;
+    <span class="kw">END IF</span>;
+  <span class="kw">END LOOP</span>;
+  <span class="kw">CLOSE</span> cur;
+<span class="kw">END</span>//
+<span class="kw">DELIMITER</span> ;</pre></div>
+  </div></div>
+</section>
+<section id="s40"><div class="section-header"><span class="section-num">40</span><h2>Dynamic SQL</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Build &amp; Run SQL at Runtime</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">MySQL — PREPARE &amp; EXECUTE</div><pre><span class="kw">SET</span> @tbl=<span class="str">'employees'</span>;
+<span class="kw">SET</span> @sql=<span class="fn">CONCAT</span>(<span class="str">'SELECT COUNT(*) FROM '</span>,@tbl);
+<span class="kw">PREPARE</span> stmt <span class="kw">FROM</span> @sql;
+<span class="kw">EXECUTE</span> stmt;
+<span class="kw">DEALLOCATE PREPARE</span> stmt;
+
+<span class="cmt">-- With parameter placeholder ?</span>
+<span class="kw">SET</span> @dept=<span class="num">1</span>;
+<span class="kw">SET</span> @sql2=<span class="str">'SELECT * FROM employees WHERE dept_id = ?'</span>;
+<span class="kw">PREPARE</span> stmt2 <span class="kw">FROM</span> @sql2;
+<span class="kw">EXECUTE</span> stmt2 <span class="kw">USING</span> @dept;
+<span class="kw">DEALLOCATE PREPARE</span> stmt2;</pre></div>
+    <div class="info-box warning">⚠️ Always use ? parameters for user input — never concatenate directly (SQL injection risk).</div>
+  </div></div>
+</section>
+<section id="s41"><div class="section-header"><span class="section-num">41</span><h2>ROW_NUMBER, RANK, DENSE_RANK</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Ranking Window Functions</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="info-box info">💡 Syntax: <code>function() OVER (PARTITION BY col ORDER BY col)</code></div>
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- ROW_NUMBER: unique sequential number per group</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">dept_id</span>,<span class="tbl">salary</span>,
+  <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> <span class="tbl">dept_id</span> <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> <span class="tbl">rn</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- RANK: ties share rank, next rank skips (1,1,3)</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="fn">RANK</span>() <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> <span class="tbl">rnk</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- DENSE_RANK: ties share rank, no gap (1,1,2)</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> <span class="tbl">drnk</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- Top earner per department</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span>(
+  <span class="kw">SELECT</span> *,
+    <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span>(<span class="kw">PARTITION BY</span> <span class="tbl">dept_id</span>
+                       <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>) <span class="kw">AS</span> <span class="tbl">rn</span>
+  <span class="kw">FROM</span> <span class="tbl">employees</span>
+) <span class="tbl">t</span> <span class="kw">WHERE</span> <span class="tbl">rn</span>=<span class="num">1</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s42"><div class="section-header"><span class="section-num">42</span><h2>NTILE, PERCENT_RANK, CUME_DIST</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Distribution Window Functions</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="cmt">-- NTILE(4): divide into 4 buckets (quartiles)</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="fn">NTILE</span>(<span class="num">4</span>) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">salary</span>) <span class="kw">AS</span> <span class="tbl">quartile</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- PERCENT_RANK: relative rank 0.0 to 1.0</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="fn">ROUND</span>(<span class="fn">PERCENT_RANK</span>() <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">salary</span>),<span class="num">2</span>) <span class="kw">AS</span> <span class="tbl">pct_rank</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- CUME_DIST: fraction of rows with salary &lt;= current</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="fn">ROUND</span>(<span class="fn">CUME_DIST</span>() <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">salary</span>),<span class="num">2</span>) <span class="kw">AS</span> <span class="tbl">cume</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s43"><div class="section-header"><span class="section-num">43</span><h2>LAG, LEAD, FIRST_VALUE, LAST_VALUE</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Access Other Rows in the Window</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">LAG &amp; LEAD</div><pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">hire_date</span>,<span class="tbl">salary</span>,
+  <span class="fn">LAG</span>(<span class="tbl">salary</span>,<span class="num">1</span>,<span class="num">0</span>)  <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">hire_date</span>) <span class="kw">AS</span> <span class="tbl">prev_sal</span>,
+  <span class="fn">LEAD</span>(<span class="tbl">salary</span>,<span class="num">1</span>,<span class="num">0</span>) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">hire_date</span>) <span class="kw">AS</span> <span class="tbl">next_sal</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">FIRST_VALUE &amp; LAST_VALUE + Running Total</div><pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">dept_id</span>,<span class="tbl">salary</span>,
+  <span class="fn">FIRST_VALUE</span>(<span class="tbl">salary</span>) <span class="kw">OVER</span>(
+    <span class="kw">PARTITION BY</span> <span class="tbl">dept_id</span> <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>
+  ) <span class="kw">AS</span> <span class="tbl">dept_max</span>,
+  <span class="fn">LAST_VALUE</span>(<span class="tbl">salary</span>) <span class="kw">OVER</span>(
+    <span class="kw">PARTITION BY</span> <span class="tbl">dept_id</span> <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>
+    <span class="kw">ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</span>
+  ) <span class="kw">AS</span> <span class="tbl">dept_min</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- Running total</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="fn">SUM</span>(<span class="tbl">salary</span>) <span class="kw">OVER</span>(<span class="kw">ORDER BY</span> <span class="tbl">hire_date</span>) <span class="kw">AS</span> <span class="tbl">running_total</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s44"><div class="section-header"><span class="section-num">44</span><h2>Frame Clauses &amp; Named Windows</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Control the Window Frame</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">Moving average &amp; named window</div><pre><span class="cmt">-- 3-row moving average</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">hire_date</span>,<span class="tbl">salary</span>,
+  <span class="fn">AVG</span>(<span class="tbl">salary</span>) <span class="kw">OVER</span>(
+    <span class="kw">ORDER BY</span> <span class="tbl">hire_date</span>
+    <span class="kw">ROWS BETWEEN</span> <span class="num">1</span> <span class="kw">PRECEDING AND</span> <span class="num">1</span> <span class="kw">FOLLOWING</span>
+  ) <span class="kw">AS</span> <span class="tbl">moving_avg</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;
+
+<span class="cmt">-- Named window: reuse with WINDOW clause</span>
+<span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">dept_id</span>,<span class="tbl">salary</span>,
+  <span class="fn">RANK</span>()       <span class="kw">OVER</span> w <span class="kw">AS</span> <span class="tbl">rnk</span>,
+  <span class="fn">DENSE_RANK</span>() <span class="kw">OVER</span> w <span class="kw">AS</span> <span class="tbl">drnk</span>,
+  <span class="fn">ROW_NUMBER</span>() <span class="kw">OVER</span> w <span class="kw">AS</span> <span class="tbl">rn</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">WINDOW</span> w <span class="kw">AS</span>(<span class="kw">PARTITION BY</span> <span class="tbl">dept_id</span> <span class="kw">ORDER BY</span> <span class="tbl">salary</span> <span class="kw">DESC</span>);</pre></div>
+  </div></div>
+</section>
+
+<section id="s45"><div class="section-header"><span class="section-num">45</span><h2>String Functions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Manipulate Text</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">ALL STRING FUNCTIONS</div><pre><span class="fn">CONCAT</span>(<span class="tbl">first_name</span>,<span class="str">' '</span>,<span class="tbl">last_name</span>)      <span class="cmt">-- join strings</span>
+<span class="fn">CONCAT_WS</span>(<span class="str">', '</span>,<span class="tbl">last_name</span>,<span class="tbl">first_name</span>)   <span class="cmt">-- join with separator</span>
+<span class="fn">UPPER</span>(<span class="tbl">first_name</span>)  / <span class="fn">LOWER</span>(<span class="tbl">last_name</span>)      <span class="cmt">-- case conversion</span>
+<span class="fn">LENGTH</span>(<span class="tbl">first_name</span>)                       <span class="cmt">-- byte count</span>
+<span class="fn">CHAR_LENGTH</span>(<span class="tbl">first_name</span>)                  <span class="cmt">-- character count</span>
+<span class="fn">SUBSTRING</span>(<span class="str">'hello world'</span>,<span class="num">7</span>,<span class="num">5</span>)           <span class="cmt">-- 'world'</span>
+<span class="fn">LEFT</span>(<span class="tbl">first_name</span>,<span class="num">3</span>) / <span class="fn">RIGHT</span>(<span class="tbl">last_name</span>,<span class="num">2</span>) <span class="cmt">-- substrings</span>
+<span class="fn">REPLACE</span>(<span class="tbl">email</span>,<span class="str">'co.com'</span>,<span class="str">'corp.com'</span>)     <span class="cmt">-- find/replace</span>
+<span class="fn">TRIM</span>(<span class="str">'  hello  '</span>) / <span class="fn">LTRIM</span>() / <span class="fn">RTRIM</span>()   <span class="cmt">-- remove spaces</span>
+<span class="fn">LPAD</span>(<span class="tbl">emp_id</span>,<span class="num">5</span>,<span class="str">'0'</span>)                     <span class="cmt">-- 00001, 00002 ...</span>
+<span class="fn">RPAD</span>(<span class="tbl">first_name</span>,<span class="num">10</span>,<span class="str">'.'</span>)                <span class="cmt">-- Alice.......</span>
+<span class="fn">INSTR</span>(<span class="tbl">email</span>,<span class="str">'@'</span>) / <span class="fn">LOCATE</span>(<span class="str">'@'</span>,<span class="tbl">email</span>)  <span class="cmt">-- find position</span>
+<span class="fn">REVERSE</span>(<span class="tbl">first_name</span>)                     <span class="cmt">-- ecilA</span>
+<span class="fn">REPEAT</span>(<span class="str">'*'</span>,<span class="num">5</span>)                           <span class="cmt">-- *****</span>
+<span class="fn">FORMAT</span>(<span class="tbl">salary</span>,<span class="num">2</span>)                        <span class="cmt">-- 85,000.00</span>
+<span class="fn">FIELD</span>(<span class="tbl">dept_id</span>,<span class="num">3</span>,<span class="num">1</span>,<span class="num">2</span>)                   <span class="cmt">-- custom sort order</span>
+<span class="fn">FIND_IN_SET</span>(<span class="str">'HR'</span>,<span class="str">'Eng,HR,Finance'</span>)     <span class="cmt">-- returns 2</span></pre></div>
+  </div></div>
+</section>
+<section id="s46"><div class="section-header"><span class="section-num">46</span><h2>Date &amp; Time Functions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Work with Dates</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">ALL DATE FUNCTIONS</div><pre><span class="fn">NOW</span>()                                      <span class="cmt">-- 2026-07-02 14:23:05</span>
+<span class="fn">CURDATE</span>()                                  <span class="cmt">-- 2026-07-02</span>
+<span class="fn">CURTIME</span>()                                  <span class="cmt">-- 14:23:05</span>
+<span class="fn">YEAR</span>/<span class="fn">MONTH</span>/<span class="fn">DAY</span>(<span class="tbl">hire_date</span>)                  <span class="cmt">-- extract parts</span>
+<span class="fn">DAYNAME</span>(<span class="tbl">hire_date</span>)                        <span class="cmt">-- Monday</span>
+<span class="fn">MONTHNAME</span>(<span class="tbl">hire_date</span>)                      <span class="cmt">-- March</span>
+<span class="fn">QUARTER</span>(<span class="tbl">hire_date</span>)                        <span class="cmt">-- 1-4</span>
+<span class="fn">WEEKDAY</span>(<span class="tbl">hire_date</span>)                        <span class="cmt">-- 0=Mon..6=Sun</span>
+<span class="kw">EXTRACT</span>(<span class="kw">YEAR FROM</span> <span class="tbl">hire_date</span>)            <span class="cmt">-- ANSI standard</span>
+<span class="fn">DATEDIFF</span>(<span class="fn">CURDATE</span>(),<span class="tbl">hire_date</span>)           <span class="cmt">-- days since hire</span>
+<span class="fn">TIMESTAMPDIFF</span>(<span class="kw">YEAR</span>,<span class="tbl">hire_date</span>,<span class="fn">CURDATE</span>())<span class="cmt">-- full years of service</span>
+<span class="fn">DATE_ADD</span>(<span class="fn">CURDATE</span>(),<span class="kw">INTERVAL</span> <span class="num">30</span> <span class="kw">DAY</span>)    <span class="cmt">-- add 30 days</span>
+<span class="fn">DATE_SUB</span>(<span class="fn">CURDATE</span>(),<span class="kw">INTERVAL</span> <span class="num">1</span> <span class="kw">YEAR</span>)    <span class="cmt">-- subtract 1 year</span>
+<span class="fn">DATE_FORMAT</span>(<span class="tbl">hire_date</span>,<span class="str">'%M %d, %Y'</span>)     <span class="cmt">-- March 15, 2020</span>
+<span class="fn">STR_TO_DATE</span>(<span class="str">'15-03-2020'</span>,<span class="str">'%d-%m-%Y'</span>)   <span class="cmt">-- parse string</span>
+<span class="fn">CONVERT_TZ</span>(<span class="fn">NOW</span>(),<span class="str">'+00:00'</span>,<span class="str">'+05:30'</span>)    <span class="cmt">-- UTC to IST</span>
+<span class="fn">LAST_DAY</span>(<span class="fn">CURDATE</span>())                      <span class="cmt">-- last day of month</span></pre></div>
+  </div></div>
+</section>
+<section id="s47"><div class="section-header"><span class="section-num">47</span><h2>Math Functions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Numeric Operations</h3><span class="badge basic">Basic</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="fn">ROUND</span>(<span class="num">85499.67</span>,<span class="num">2</span>)   <span class="cmt">-- 85499.67</span>
+<span class="fn">ROUND</span>(<span class="num">85499.67</span>,-<span class="num">2</span>)  <span class="cmt">-- 85500 (round to hundreds)</span>
+<span class="fn">FLOOR</span>(<span class="num">4.9</span>) / <span class="fn">CEIL</span>(<span class="num">4.1</span>)   <span class="cmt">-- 4 / 5</span>
+<span class="fn">ABS</span>(-<span class="num">100</span>)            <span class="cmt">-- 100</span>
+<span class="fn">MOD</span>(<span class="num">10</span>,<span class="num">3</span>)            <span class="cmt">-- 1</span>
+<span class="fn">POWER</span>(<span class="num">2</span>,<span class="num">10</span>)          <span class="cmt">-- 1024</span>
+<span class="fn">SQRT</span>(<span class="num">144</span>)            <span class="cmt">-- 12</span>
+<span class="fn">RAND</span>()               <span class="cmt">-- random float 0..1</span>
+<span class="fn">TRUNCATE</span>(<span class="num">3.999</span>,<span class="num">1</span>)   <span class="cmt">-- 3.9 (chop, no round)</span>
+<span class="fn">SIGN</span>(-<span class="num">5</span>)             <span class="cmt">-- -1 | 0 | 1</span>
+<span class="fn">GREATEST</span>(<span class="num">3</span>,<span class="num">7</span>,<span class="num">2</span>)     <span class="cmt">-- 7</span>
+<span class="fn">LEAST</span>(<span class="num">3</span>,<span class="num">7</span>,<span class="num">2</span>)        <span class="cmt">-- 2</span></pre></div>
+  </div></div>
+</section>
+<section id="s48"><div class="section-header"><span class="section-num">48</span><h2>CASE Statement</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Conditional Logic in SQL</h3><span class="badge intermediate">Intermediate</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">SIMPLE CASE</div><pre><span class="kw">SELECT</span> <span class="tbl">first_name</span>,<span class="tbl">salary</span>,
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> <span class="tbl">salary</span>&gt;=<span class="num">90000</span> <span class="kw">THEN</span> <span class="str">'Executive'</span>
+    <span class="kw">WHEN</span> <span class="tbl">salary</span>&gt;=<span class="num">70000</span> <span class="kw">THEN</span> <span class="str">'Senior'</span>
+    <span class="kw">WHEN</span> <span class="tbl">salary</span>&gt;=<span class="num">50000</span> <span class="kw">THEN</span> <span class="str">'Mid-Level'</span>
+    <span class="kw">ELSE</span> <span class="str">'Junior'</span>
+  <span class="kw">END</span> <span class="kw">AS</span> <span class="tbl">grade</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">Conditional aggregation (PIVOT style)</div><pre><span class="kw">SELECT</span>
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> <span class="tbl">dept_id</span>=<span class="num">1</span> <span class="kw">THEN</span> <span class="tbl">salary</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> <span class="tbl">eng_payroll</span>,
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> <span class="tbl">dept_id</span>=<span class="num">2</span> <span class="kw">THEN</span> <span class="tbl">salary</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> <span class="tbl">mkt_payroll</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s49"><div class="section-header"><span class="section-num">49</span><h2>JSON Functions</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Work with JSON Data</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">MySQL JSON</div><pre><span class="kw">CREATE TABLE</span> <span class="tbl">profiles</span>(<span class="tbl">id</span> <span class="kw">INT PRIMARY KEY AUTO_INCREMENT</span>, <span class="tbl">data</span> <span class="kw">JSON</span>);
+<span class="kw">INSERT INTO</span> <span class="tbl">profiles</span>(<span class="tbl">data</span>) <span class="kw">VALUES</span>
+(<span class="str">'{"name":"Alice","skills":["SQL","Python"],"age":30}'</span>);
+
+<span class="kw">SELECT</span> <span class="tbl">data</span> -&gt; <span class="str">'$.name'</span>       <span class="kw">FROM</span> <span class="tbl">profiles</span>;  <span class="cmt">-- JSON result</span>
+<span class="kw">SELECT</span> <span class="tbl">data</span> -&gt;&gt; <span class="str">'$.name'</span>      <span class="kw">FROM</span> <span class="tbl">profiles</span>;  <span class="cmt">-- unquoted text</span>
+<span class="kw">SELECT</span> <span class="tbl">data</span> -&gt;&gt; <span class="str">'$.skills[0]'</span> <span class="kw">FROM</span> <span class="tbl">profiles</span>;  <span class="cmt">-- SQL</span>
+
+<span class="kw">UPDATE</span> <span class="tbl">profiles</span> <span class="kw">SET</span> <span class="tbl">data</span>=<span class="fn">JSON_SET</span>(<span class="tbl">data</span>,<span class="str">'$.age'</span>,<span class="num">31</span>) <span class="kw">WHERE</span> <span class="tbl">id</span>=<span class="num">1</span>;
+
+<span class="fn">JSON_ARRAY</span>(<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>)                  <span class="cmt">-- [1,2,3]</span>
+<span class="fn">JSON_OBJECT</span>(<span class="str">'k'</span>,<span class="str">'v'</span>)               <span class="cmt">-- {"k":"v"}</span>
+<span class="fn">JSON_CONTAINS</span>(<span class="tbl">data</span>,<span class="str">'"SQL"'</span>,<span class="str">'$.skills'</span>) <span class="cmt">-- 1 if found</span>
+<span class="fn">JSON_ARRAYAGG</span>(<span class="tbl">first_name</span>)         <span class="cmt">-- aggregate into JSON array</span>
+<span class="fn">JSON_OBJECTAGG</span>(<span class="tbl">emp_id</span>,<span class="tbl">salary</span>)     <span class="cmt">-- {1:85000,2:72000...}</span></pre></div>
+    <div class="syntax-box"><div class="syntax-label example">PostgreSQL JSONB</div><pre><span class="kw">SELECT</span> <span class="tbl">data</span> -&gt; <span class="str">'name'</span>        <span class="cmt">-- returns JSON</span>
+<span class="kw">SELECT</span> <span class="tbl">data</span> -&gt;&gt; <span class="str">'name'</span>       <span class="cmt">-- returns text</span>
+<span class="kw">SELECT</span> <span class="tbl">data</span> #&gt;&gt; <span class="str">'{skills,0}'</span>  <span class="cmt">-- nested path text</span></pre></div>
+  </div></div>
+</section>
+<section id="s50"><div class="section-header"><span class="section-num">50</span><h2>Full-Text Search</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Search Text Intelligently</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <p>Much faster and smarter than LIKE for searching large text columns.</p>
+    <div class="syntax-box"><div class="syntax-label example">MySQL FULLTEXT</div><pre><span class="kw">ALTER TABLE</span> <span class="tbl">products</span>
+<span class="kw">ADD FULLTEXT INDEX</span> <span class="tbl">ft_product</span>(<span class="tbl">product_name</span>,<span class="tbl">category</span>);
+
+<span class="kw">SELECT</span> *, <span class="fn">MATCH</span>(<span class="tbl">product_name</span>,<span class="tbl">category</span>)
+         <span class="kw">AGAINST</span>(<span class="str">'laptop keyboard'</span>) <span class="kw">AS</span> <span class="tbl">score</span>
+<span class="kw">FROM</span> <span class="tbl">products</span>
+<span class="kw">WHERE</span> <span class="fn">MATCH</span>(<span class="tbl">product_name</span>,<span class="tbl">category</span>)
+      <span class="kw">AGAINST</span>(<span class="str">'laptop keyboard'</span>)
+<span class="kw">ORDER BY</span> <span class="tbl">score</span> <span class="kw">DESC</span>;
+
+<span class="cmt">-- Boolean mode: + required  - excluded  * wildcard</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">products</span>
+<span class="kw">WHERE</span> <span class="fn">MATCH</span>(<span class="tbl">product_name</span>,<span class="tbl">category</span>)
+      <span class="kw">AGAINST</span>(<span class="str">'+laptop -refurbished wire*'</span> <span class="kw">IN BOOLEAN MODE</span>);</pre></div>
+  </div></div>
+</section>
+<section id="s51"><div class="section-header"><span class="section-num">51</span><h2>EXPLAIN &amp; Query Plans</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Understand &amp; Optimize Performance</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">EXPLAIN</span> <span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">1</span>;
+<span class="kw">EXPLAIN FORMAT</span>=<span class="kw">JSON</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">WHERE</span> <span class="tbl">dept_id</span>=<span class="num">1</span>;
+
+<span class="cmt">-- ANALYZE: runs the query, shows real stats</span>
+<span class="kw">EXPLAIN ANALYZE</span>
+<span class="kw">SELECT</span> <span class="tbl">e</span>.<span class="tbl">first_name</span>,<span class="tbl">d</span>.<span class="tbl">dept_name</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="tbl">e</span>
+<span class="kw">JOIN</span> <span class="tbl">departments</span> <span class="tbl">d</span> <span class="kw">ON</span> <span class="tbl">e</span>.<span class="tbl">dept_id</span>=<span class="tbl">d</span>.<span class="tbl">dept_id</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label output">KEY COLUMNS TO CHECK</div>
+      <table class="result-table">
+        <tr><th>Column</th><th>What to look for</th></tr>
+        <tr><td>type</td><td>ALL = full scan (bad) · ref/range/const = good</td></tr>
+        <tr><td>key</td><td>Index used — NULL means no index used</td></tr>
+        <tr><td>rows</td><td>Estimated rows scanned — lower is better</td></tr>
+        <tr><td>Extra</td><td>Using filesort/temporary = potential bottleneck</td></tr>
+      </table>
+    </div>
+    <div class="info-box tip">✅ If type=ALL with many rows → add an index on the WHERE/JOIN column.</div>
+  </div></div>
+</section>
+<section id="s52"><div class="section-header"><span class="section-num">52</span><h2>Partitioning</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Split Large Tables into Parts</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <p>Physically divides a table so queries scan only the relevant partition — huge speed gains at scale.</p>
+    <div class="syntax-box"><div class="syntax-label example">RANGE PARTITION by year</div><pre><span class="kw">CREATE TABLE</span> <span class="tbl">sales</span>(
+  <span class="tbl">sale_id</span> <span class="kw">INT</span>, <span class="tbl">amount</span> <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>), <span class="tbl">sale_year</span> <span class="kw">INT</span>
+)
+<span class="kw">PARTITION BY RANGE</span>(<span class="tbl">sale_year</span>)(
+  <span class="kw">PARTITION</span> p2022 <span class="kw">VALUES LESS THAN</span>(<span class="num">2023</span>),
+  <span class="kw">PARTITION</span> p2023 <span class="kw">VALUES LESS THAN</span>(<span class="num">2024</span>),
+  <span class="kw">PARTITION</span> pmax  <span class="kw">VALUES LESS THAN MAXVALUE</span>
+);
+<span class="cmt">-- Query hits only p2023 — very fast</span>
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">sales</span> <span class="kw">WHERE</span> <span class="tbl">sale_year</span>=<span class="num">2023</span>;
+<span class="kw">ALTER TABLE</span> <span class="tbl">sales</span> <span class="kw">DROP PARTITION</span> p2022;  <span class="cmt">-- fast delete</span></pre></div>
+  </div></div>
+</section>
+<section id="s53"><div class="section-header"><span class="section-num">53</span><h2>PIVOT &amp; UNPIVOT</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Rotate Rows to Columns</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">PIVOT via CASE (any DB)</div><pre><span class="kw">SELECT</span> <span class="tbl">dept_id</span>,
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> <span class="fn">MONTH</span>(<span class="tbl">hire_date</span>)=<span class="num">1</span> <span class="kw">THEN</span> <span class="tbl">salary</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> <span class="tbl">Jan</span>,
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> <span class="fn">MONTH</span>(<span class="tbl">hire_date</span>)=<span class="num">6</span> <span class="kw">THEN</span> <span class="tbl">salary</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>) <span class="kw">AS</span> <span class="tbl">Jun</span>
+<span class="kw">FROM</span> <span class="tbl">employees</span> <span class="kw">GROUP BY</span> <span class="tbl">dept_id</span>;</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">SQL Server native PIVOT</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span>(
+  <span class="kw">SELECT</span> <span class="tbl">dept_id</span>, <span class="fn">MONTH</span>(<span class="tbl">hire_date</span>) <span class="kw">AS</span> <span class="tbl">m</span>, <span class="tbl">salary</span> <span class="kw">FROM</span> <span class="tbl">employees</span>
+) <span class="tbl">src</span>
+<span class="kw">PIVOT</span>(<span class="fn">SUM</span>(<span class="tbl">salary</span>) <span class="kw">FOR</span> <span class="tbl">m</span> <span class="kw">IN</span>([<span class="num">1</span>],[<span class="num">6</span>])) <span class="kw">AS</span> <span class="tbl">pv</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s54"><div class="section-header"><span class="section-num">54</span><h2>DCL — GRANT &amp; REVOKE</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Control Access Permissions</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">GRANT &amp; REVOKE</div><pre><span class="kw">GRANT SELECT ON</span> <span class="tbl">company_db</span>.<span class="tbl">employees</span> <span class="kw">TO</span> <span class="str">'analyst'</span>@<span class="str">'localhost'</span>;
+<span class="kw">GRANT SELECT</span>,<span class="kw">INSERT</span>,<span class="kw">UPDATE ON</span> <span class="tbl">company_db</span>.* <span class="kw">TO</span> <span class="str">'dev'</span>@<span class="str">'%'</span>;
+<span class="kw">GRANT ALL PRIVILEGES ON</span> <span class="tbl">company_db</span>.* <span class="kw">TO</span> <span class="str">'admin'</span>@<span class="str">'localhost'</span>;
+<span class="kw">FLUSH PRIVILEGES</span>;
+<span class="kw">SHOW GRANTS FOR</span> <span class="str">'analyst'</span>@<span class="str">'localhost'</span>;
+
+<span class="kw">REVOKE INSERT ON</span> <span class="tbl">company_db</span>.* <span class="kw">FROM</span> <span class="str">'dev'</span>@<span class="str">'%'</span>;
+<span class="kw">REVOKE ALL PRIVILEGES ON</span> <span class="tbl">company_db</span>.* <span class="kw">FROM</span> <span class="str">'analyst'</span>@<span class="str">'localhost'</span>;</pre></div>
+  </div></div>
+</section>
+<section id="s55"><div class="section-header"><span class="section-num">55</span><h2>User Management</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Create &amp; Manage Database Users</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">EXAMPLES</div><pre><span class="kw">CREATE USER</span> <span class="str">'analyst'</span>@<span class="str">'localhost'</span> <span class="kw">IDENTIFIED BY</span> <span class="str">'SecurePass123!'</span>;
+<span class="kw">CREATE USER</span> <span class="str">'appuser'</span>@<span class="str">'%'</span> <span class="kw">IDENTIFIED BY</span> <span class="str">'AppPass456!'</span>;
+<span class="kw">ALTER USER</span> <span class="str">'analyst'</span>@<span class="str">'localhost'</span> <span class="kw">IDENTIFIED BY</span> <span class="str">'NewPass789!'</span>;
+<span class="kw">DROP USER</span> <span class="str">'analyst'</span>@<span class="str">'localhost'</span>;
+<span class="kw">SELECT</span> <span class="tbl">user</span>,<span class="tbl">host</span> <span class="kw">FROM</span> <span class="tbl">mysql</span>.<span class="tbl">user</span>;
+<span class="kw">SELECT</span> <span class="fn">CURRENT_USER</span>();</pre></div>
+  </div></div>
+</section>
+<section id="s56"><div class="section-header"><span class="section-num">56</span><h2>Backup &amp; Restore</h2></div>
+  <div class="topic"><div class="topic-header"><h3>Export &amp; Import Data</h3><span class="badge advanced">Advanced</span></div><div class="topic-body">
+    <div class="syntax-box"><div class="syntax-label example">MySQL command line</div><pre><span class="cmt"># Backup entire database</span>
+mysqldump -u root -p company_db &gt; backup.sql
+
+<span class="cmt"># Restore</span>
+mysql -u root -p company_db &lt; backup.sql</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">PostgreSQL command line</div><pre><span class="cmt"># Backup</span>
+pg_dump -U postgres company_db &gt; backup.sql
+
+<span class="cmt"># Restore</span>
+psql -U postgres company_db &lt; backup.sql</pre></div>
+    <div class="syntax-box"><div class="syntax-label example">CSV export/import (MySQL)</div><pre><span class="kw">SELECT</span> * <span class="kw">FROM</span> <span class="tbl">employees</span>
+<span class="kw">INTO OUTFILE</span> <span class="str">'/tmp/employees.csv'</span>
+<span class="kw">FIELDS TERMINATED BY</span> <span class="str">','</span> <span class="kw">ENCLOSED BY</span> <span class="str">'"'</span>
+<span class="kw">LINES TERMINATED BY</span> <span class="str">'\n'</span>;
+
+<span class="kw">LOAD DATA INFILE</span> <span class="str">'/tmp/employees.csv'</span>
+<span class="kw">INTO TABLE</span> <span class="tbl">employees</span>
+<span class="kw">FIELDS TERMINATED BY</span> <span class="str">','</span> <span class="kw">ENCLOSED BY</span> <span class="str">'"'</span>
+<span class="kw">LINES TERMINATED BY</span> <span class="str">'\n'</span> <span class="kw">IGNORE</span> <span class="num">1</span> <span class="kw">ROWS</span>;</pre></div>
+    <div class="divider"></div>
+    <div class="info-box tip">✅ <strong>Final Reminder — SQL Execution Order:</strong><br>
+    FROM → JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</div>
+  </div></div>
+</section>
+</main>
+</div>
+</body>
+</html>
